@@ -87,9 +87,9 @@ function openHolidayMessage() {
 document.getElementById("cityChoice").addEventListener("click", async () => {
   openHolidayMessage();
   const stored = await recordEvent("location_city_shared");
-  document.getElementById("cityFeedback").textContent = stored
-    ? "ခန့်မှန်းထားတဲ့ တည်နေရာကို မျှဝေပြီးပါပြီ။"
-    : "တည်နေရာ မျှဝေမှုကို အတည်မပြုနိုင်ပါ။";
+  if (!stored) {
+    document.getElementById("cityFeedback").textContent = "တည်နေရာ မျှဝေမှုကို အတည်မပြုနိုင်ပါ။";
+  }
 });
 
 nextButton.addEventListener("click", () => {
