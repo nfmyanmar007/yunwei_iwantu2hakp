@@ -25,9 +25,25 @@ function clientIp(req) {
   return first;
 }
 
+function cityName(value) {
+  return String(value || "").normalize("NFC").replace(/[^\p{L}\p{M}\p{N} .'’()-]/gu, "").trim().slice(0, 100) || null;
+}
+
 // Only ever called when the visitor has actively tapped "Share my city" —
 // never on page load, and never alongside GPS sharing.
 async function cityFromIp(req) {
+  if (process.env.VERCEL === "1" && req.headers["x-vercel-ip-city"]) {
+    try {
+      const city = cityName(decodeURIComponent(req.headers["x-vercel-ip-city"]));
+      if (city) return {
+        city,
+        region: clean(req.headers["x-vercel-ip-country-region"], 100) || null,
+        country: clean(req.headers["x-vercel-ip-country"], 20) || null
+      };
+    } catch {
+      // Fall back when the city header contains invalid percent encoding.
+    }
+  }
   const ip = clientIp(req);
   if (!ip) return null;
   try {
@@ -41,7 +57,7 @@ async function cityFromIp(req) {
     const data = await response.json();
     if (data?.error) return null;
     const result = {
-      city: clean(data.city, 100) || null,
+      city: cityName(data.city),
       region: clean(data.region_code || data.region, 100) || null,
       country: clean(data.country_code || data.country, 20) || null
     };
