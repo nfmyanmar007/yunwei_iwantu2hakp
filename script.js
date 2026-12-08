@@ -87,7 +87,63 @@ function openHolidayMessage() {
   if (config.enableVisitReceipt) recordEvent("message_revealed");
 }
 
-readButton.addEventListener("click", openHolidayMessage);
+const locationDialog = document.getElementById("locationDialog");
+const exactChoice = document.getElementById("exactChoice");
+const cityChoice = document.getElementById("cityChoice");
+const skipChoice = document.getElementById("skipChoice");
+const locationFeedback = document.getElementById("locationFeedback");
+
+readButton.addEventListener("click", () => locationDialog.showModal());
+
+function setLocationBusy(busy) {
+  exactChoice.disabled = busy;
+  cityChoice.disabled = busy;
+}
+
+function continueToCard() {
+  if (!locationDialog.open) return;
+  locationDialog.close();
+  openHolidayMessage();
+}
+
+function skipLocation() {
+  recordEvent("location_skipped");
+  continueToCard();
+}
+
+skipChoice.addEventListener("click", skipLocation);
+locationDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  if (!skipChoice.disabled) skipLocation();
+});
+
+async function shareLocation(eventType, details = {}) {
+  if (!locationDialog.open) return;
+  setLocationBusy(true);
+  skipChoice.disabled = true;
+  locationFeedback.textContent = "ပို့နေပါတယ်…";
+  const saved = await recordEvent(eventType, details);
+  if (saved) return continueToCard();
+  skipChoice.disabled = false;
+  setLocationBusy(false);
+  locationFeedback.textContent = "ပို့လို့မရသေးပါ။ ပြန်စမ်းနိုင်ပါတယ်၊ ဒါမှမဟုတ် မမျှဝေဘဲ ဖတ်နိုင်ပါတယ်။";
+}
+
+cityChoice.addEventListener("click", () => shareLocation("location_city_shared"));
+exactChoice.addEventListener("click", () => {
+  if (!navigator.geolocation) return continueToCard();
+  setLocationBusy(true);
+  locationFeedback.textContent = "တည်နေရာ မျှဝေဖို့ သင့်စက်ရဲ့ ခွင့်ပြုချက်ကို စောင့်နေပါတယ်…";
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => shareLocation("location_shared", {
+      gpsLatitude: coords.latitude,
+      gpsLongitude: coords.longitude,
+      gpsAccuracy: coords.accuracy
+    }),
+    () => continueToCard(),
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 12000 }
+  );
+});
 
 nextButton.addEventListener("click", () => {
   if (currentStep < config.paragraphs.length - 1) {
@@ -142,51 +198,18 @@ sendResponseButton.addEventListener("click", async () => {
   }
 });
 
-async function recordEvent(eventType) {
+async function recordEvent(eventType, details = {}) {
   try {
     const response = await fetch("/api/visit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ linkId: config.linkId, eventType }),
+      body: JSON.stringify({ linkId: config.linkId, eventType, ...details }),
       keepalive: true
     });
-    return response.ok;
+    return response.ok && (await response.json()).stored === true;
   } catch (_) { return false; }
 }
 
 if (config.myName) signature.textContent = `— ${config.myName}`;
 updateCountdown();
 if (config.enableVisitReceipt) recordEvent("page_opened");
-
-const countryChoice = document.getElementById("countryChoice");
-const countryForm = document.getElementById("countryForm");
-const countryName = document.getElementById("countryName");
-const countryStatus = document.getElementById("countryStatus");
-
-document.getElementById("cancelCountry").addEventListener("click", () => {
-  countryForm.reset();
-  countryChoice.open = false;
-  countryStatus.textContent = "";
-});
-
-countryForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const country = countryName.value.trim();
-  if (!country || countryForm.hidden) return;
-  countryForm.hidden = true;
-  countryStatus.textContent = "ပို့နေပါတယ်…";
-  try {
-    const response = await fetch("/api/visit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ linkId: config.linkId, eventType: "country_submitted", country })
-    });
-    const result = await response.json();
-    if (!response.ok || !result.stored) throw new Error("Country could not be saved");
-    countryChoice.hidden = true;
-    countryStatus.textContent = country + " — ကတ်ပို့သူထံ ပို့ပြီးပါပြီ။";
-  } catch {
-    countryForm.hidden = false;
-    countryStatus.textContent = "ပို့လို့မရသေးပါ။ ပြန်ပို့ကြည့်ပါနော်။";
-  }
-});

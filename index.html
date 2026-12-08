@@ -69,23 +69,21 @@
             အဖြေလေး ပို့မယ်
           </button>
           <p class="reaction-status" id="reactionStatus" aria-live="polite"></p>
-          <details id="countryChoice">
-            <summary>အခုရောက်နေတဲ့ နိုင်ငံကို မျှဝေချင်ပါသလား။</summary>
-            <form id="countryForm">
-              <label class="message-label" for="countryName">မျှဝေချင်ရင် နိုင်ငံအမည်ကို ရေးပေးပါ။</label>
-              <input class="message-box" id="countryName" maxlength="80" required />
-              <p>အောက်က ခလုတ်ကို နှိပ်မှ ရေးထားတဲ့ နိုင်ငံအမည်ကို ကတ်ပို့သူထံ ပို့ပြီး သိမ်းထားမှာပါ။ မမျှဝေချင်ရင် ကျော်သွားလို့ရပါတယ်။</p>
-              <button class="secondary-button" type="submit">ဒီနိုင်ငံအမည်ကို ပို့ဖို့ ခွင့်ပြုမယ်</button>
-              <button class="secondary-button" type="button" id="cancelCountry">မမျှဝေတော့ပါ</button>
-            </form>
-          </details>
-          <p class="reaction-status" id="countryStatus" aria-live="polite"></p>
         </div>
       </div>
     </section>
 
     
   </main>
+
+  <dialog id="locationDialog" class="location-dialog" aria-labelledby="locationTitle" aria-describedby="locationNotice">
+    <h2 id="locationTitle">တည်နေရာ မျှဝေချင်ပါသလား။</h2>
+    <p id="locationNotice">မျှဝေဖို့ ရွေးရင် ကတ်ပို့သူက တည်နေရာကို သိမ်းထားပြီး ကြည့်နိုင်မှာပါ။ မြို့ကို ရွေးရင် IP လိပ်စာနဲ့ မြို့၊ ဒေသနဲ့ နိုင်ငံကို ခန့်မှန်းမှာပါ။ မမျှဝေဘဲလည်း ကတ်ကို ဖတ်လို့ရပါတယ်။</p>
+    <button class="secondary-button location-choice" id="exactChoice" type="button">လက်ရှိတည်နေရာအတိအကျကို ပို့မယ်</button>
+    <button class="secondary-button location-choice" id="cityChoice" type="button">အနီးစပ်ဆုံး မြို့ကိုပဲ ပို့မယ်</button>
+    <button class="secondary-button location-choice" id="skipChoice" type="button" autofocus>မမျှဝေဘဲ ကတ်ဖတ်မယ်</button>
+    <p id="locationFeedback" role="status"></p>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

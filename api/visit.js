@@ -118,6 +118,8 @@ module.exports = async function handler(req, res) {
 
   const cityGeo = eventType === "location_city_shared" ? await cityFromIp(req) : null;
 
+  if (eventType === "location_city_shared" && !cityGeo) return res.status(422).json({ ok: false, stored: false });
+
   const locationPermission = eventType === "location_shared" ? "granted_gps"
     : eventType === "location_city_shared" ? "granted_city"
     : eventType === "location_skipped" ? "skipped"
@@ -144,7 +146,7 @@ module.exports = async function handler(req, res) {
 
   try {
     let result = await insertRow(supabaseUrl, serviceRoleKey, fullPayload);
-    if (!result.ok && !message) {
+    if (!result.ok && !message && eventType !== "location_shared" && eventType !== "location_city_shared") {
       // Older schema without the newest columns yet — degrade gracefully.
       const minimal = { link_id: linkId, event_type: eventType };
       if (eventType === "response_sent" && reaction) minimal.reaction = reaction;
