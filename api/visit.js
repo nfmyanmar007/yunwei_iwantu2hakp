@@ -82,7 +82,7 @@ module.exports = async function handler(req, res) {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) return res.status(503).json({ ok: false, error: "Tracking is not configured." });
 
-  const linkId = clean(req.body?.linkId || "oct28-birthday-01", 80).replace(/ /g, "");
+  const linkId = clean(req.body?.linkId || "christmas-2026-new-year-2027", 80).replace(/ /g, "");
   const eventType = clean(req.body?.eventType || "", 40).replace(/ /g, "");
   const reaction = clean(req.body?.reaction || "", 40).replace(/ /g, "");
   const message = clean(req.body?.message || "", 500) || null;

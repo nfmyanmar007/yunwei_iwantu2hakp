@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
   if (!supabaseUrl || !serviceRoleKey || !statusSecret) return res.status(500).json({ ok: false, error: "Tracking is not configured." });
   if (!req.headers["x-status-secret"] || req.headers["x-status-secret"] !== statusSecret) return res.status(401).json({ ok: false, error: "Incorrect secret." });
 
-  const linkId = clean(req.query?.linkId || "oct28-birthday-01");
+  const linkId = clean(req.query?.linkId || "christmas-2026-new-year-2027");
   try {
     let mode = "full";
     let response = await readRows(supabaseUrl, serviceRoleKey, linkId, mode);

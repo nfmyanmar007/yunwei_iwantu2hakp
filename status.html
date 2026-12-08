@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Birthday Link Status</title>
+  <title>Holiday Card Status</title>
   <style>
     *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:Arial,sans-serif;color:#eee;background:#100d20}.card{width:min(100%,600px);padding:28px;border-radius:24px;background:#201a34;box-shadow:0 22px 60px rgba(0,0,0,.3)}h1{margin-top:0;font-family:Georgia,serif;font-weight:500}.muted{color:#bfb4c8;font-size:.82rem;line-height:1.5}label{display:block;margin:16px 0 7px;font-size:.84rem;font-weight:700}input{width:100%;min-height:46px;border:1px solid #463c5c;border-radius:12px;padding:10px 12px;font:inherit;color:#fff;background:#151125}button{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffd990,#ff96b9);color:#241628;font-weight:800;cursor:pointer}.result{margin-top:20px;padding:17px;border-radius:16px;background:#171229;line-height:1.7;display:none}.key{font-weight:800;color:#ffd990}.warn{margin-top:12px;color:#ffcf8c;font-size:.82rem;line-height:1.5}.good{margin-top:12px;color:#b9f7c7;font-size:.82rem;line-height:1.5}.divider{height:1px;background:#32284a;margin:14px 0}.small{font-size:.82rem;color:#cfc5da}.coords{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.msg{white-space:pre-wrap;background:#151125;border-radius:12px;padding:10px 12px;margin-top:6px}
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>Birthday link status 🎂</h1>
-    <p class="muted">Private dashboard for your October 28 link. This only ever shows data the visitor actively chose to share — exact location, approximate city, or a written reply. Nothing is collected without her picking one of those options.</p>
+    <h1>Holiday card status 🎄</h1>
+    <p class="muted">View card opens, reactions, and any reply or location the visitor chose to share.</p>
     <label for="linkId">Link ID</label>
-    <input id="linkId" value="oct28-birthday-01" />
+    <input id="linkId" value="christmas-2026-new-year-2027" />
     <label for="secret">Status secret</label>
     <input id="secret" type="password" autocomplete="off" />
     <button id="checkBtn">Check status</button>
@@ -38,7 +38,7 @@
         result.innerHTML=`
       <div><span class="key">Link opened:</span> ${data.opened?'Yes':'Not yet'}</div>
       <div><span class="key">Open count:</span> ${data.openCount}</div>
-      <div><span class="key">Birthday wish opened:</span> ${data.messageRevealed?'Yes':'Not yet'}</div>
+      <div><span class="key">Card opened:</span> ${data.messageRevealed?'Yes':'Not yet'}</div>
       <div><span class="key">Last opened:</span> ${data.lastOpenedAt?esc(new Date(data.lastOpenedAt).toLocaleString()):'—'}</div>
       <div class="divider"></div>
       <div><span class="key">Location choice:</span> ${esc(permissionLabels[data.locationPermission]||'Not chosen yet')}</div>

@@ -1,10 +1,10 @@
-# October 28 Birthday Surprise — Version 5
+# Christmas 2026 & New Year 2027
 
-Version 5 keeps the birthday countdown, reaction tracking, and smoother reading from earlier versions. It replaces Version 4's location handling with a model where nothing about the visitor's location is ever collected unless she actively chooses to share it.
+A personal holiday card for ရင်ဝေ. The countdown follows the visitor’s local date through Christmas and then New Year. The six-part wish can be read anytime, including after January 1.
 
 ## How location sharing works now
 
-When the visitor presses **Open your birthday surprise**, she's shown three options, all equally easy to pick:
+When the visitor presses **Open your holiday card 🎁**, she's shown three options, all equally easy to pick:
 
 - **Share exact location** → the browser's own geolocation permission prompt appears. If she allows it, her latitude, longitude, and the browser-reported accuracy are saved.
 - **Share my city only** → an approximate city/region/country is looked up from her IP address, *only because she tapped this button*. No postal code or coordinates are stored for this path.
@@ -114,10 +114,10 @@ alter table public.apology_visits
 ## Test
 
 1. Run the SQL above.
-2. Deploy Version 5 to Vercel.
-3. Open the birthday link over HTTPS.
-4. Press **Open your birthday surprise**.
+2. Deploy the card to Vercel.
+3. Open the holiday link over HTTPS.
+4. Press **Open your holiday card 🎁**.
 5. Try each of the three location options in turn and confirm the dialog's behavior matches what it says.
 6. Open `/status.html` and confirm it only shows what you actually shared in step 5.
 
-Default link ID: `oct28-birthday-01`
+Default holiday link ID: `christmas-2026-new-year-2027`. To review the previous birthday card, enter `oct28-birthday-01` in the status dashboard.

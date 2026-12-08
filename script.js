@@ -1,17 +1,15 @@
 const config = {
   herName: "ရင်ဝေ",
   myName: "Your Virtual Travel Mate",
-  linkId: "oct28-birthday-01",
-  birthdayMonth: 10,
-  birthdayDay: 28,
+  linkId: "christmas-2026-new-year-2027",
   enableVisitReceipt: true,
   paragraphs: [
-    "I wanted to make something small and special for you instead of sending only a normal birthday message. ✨",
-    "October 28 is your day, and I hope it brings you genuine happiness, peaceful moments, and plenty of reasons to smile.",
-    "I hope the year ahead opens good doors for you, brings success to the things you work hard for, and gives you beautiful memories you will want to keep.",
-    "May you always be surrounded by people who appreciate your heart, respect you, and make your days a little brighter.",
-    "Whatever this new chapter brings, I hope you stay strong, keep believing in yourself, and never forget how special you are. ❤️",
-    "Happy Birthday, ရင်ဝေ. I hope October 28 is beautiful from beginning to end. 🎂🎉"
+    "ရင်ဝေ, if I could send you a little parcel this Christmas, I’d tuck this note inside. 🎁",
+    "My Christmas wish for you is simple. I hope there’s a place at the table beside someone who makes you laugh, and plenty of time to sit there together.",
+    "စကားတွေ အများကြီး မပြောဖြစ်ရင်တောင် ရင်ဝေ့ကို သတိရနေပါတယ်။ ဒီခရစ္စမတ်မှာ ချစ်ရတဲ့သူတွေနဲ့ ပျော်ပျော်ရွှင်ရွှင် ဖြတ်သန်းနိုင်ပါစေ။ 🎄",
+    "For 2027, I hope you get to take that trip you keep thinking about. And if you find a view you love, save a little story for your virtual travel mate.",
+    "နှစ်သစ်မှာ ရင်ဝေ သွားချင်တဲ့နေရာတွေကို ရောက်ပါစေ။ ဘယ်ကိုပဲ ရောက်ရောက် ကိုယ့်အကြောင်းကို ပြောပြချင်တဲ့အခါ နားထောင်ပေးမယ့်သူ ဒီမှာရှိတယ်နော်။",
+    "Merry Christmas and Happy New Year, ရင်ဝေ. Wherever 2027 takes you, I’m glad our paths crossed. ❤️"
   ]
 };
 
@@ -46,43 +44,23 @@ let currentStep = 0;
 let selectedReaction = null;
 let pendingOpen = false;
 
-function calendarDaysUntilBirthday() {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const birthday = new Date(now.getFullYear(), config.birthdayMonth - 1, config.birthdayDay);
-  const dayMs = 24 * 60 * 60 * 1000;
-  return Math.round((birthday - today) / dayMs);
-}
-
-function updateCountdown() {
-  const days = calendarDaysUntilBirthday();
-  greeting.textContent = config.herName ? `${config.herName} ✨` : "For you ✨";
-  if (days > 1) {
-    countdownNumber.textContent = days;
-    countdownLabel.textContent = "days until your birthday 🎂";
-    introCopy.textContent = `${days} days to go… Something special is waiting for you on October 28. ❤️`;
-    readButton.textContent = "Open your birthday surprise 🎁";
-    messageTitle.textContent = "A little early birthday wish ✨";
-  } else if (days === 1) {
-    countdownNumber.textContent = "1";
-    countdownLabel.textContent = "day until your birthday 🎂";
-    introCopy.textContent = "Tomorrow is your birthday… so I saved a little surprise for you. ❤️";
-    readButton.textContent = "Open tomorrow's surprise 🎁";
-    messageTitle.textContent = "Almost your birthday ✨";
+function updateCountdown(now = new Date()) {
+  // Use the visitor's local calendar date, including when they open the card overseas.
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const christmas = Date.UTC(2026, 11, 25);
+  const newYear = Date.UTC(2027, 0, 1);
+  const holiday = today <= christmas ? "Christmas" : "New Year";
+  const days = ((today <= christmas ? christmas : newYear) - today) / 86400000;
+  greeting.textContent = config.herName + " ✨";
+  if (days > 0) {
+    countdownNumber.textContent = String(days);
+    countdownLabel.textContent = (days === 1 ? "day" : "days") + " until " + holiday;
   } else if (days === 0) {
-    countdownNumber.textContent = "TODAY 🎉";
-    countdownLabel.textContent = "October 28 — your special day";
-    introCopy.textContent = "The countdown is over. Today is your day. Happy Birthday! 🎂✨";
-    readButton.textContent = "Open your birthday wish 🎁";
-    messageEyebrow.textContent = "October 28 is finally here";
-    messageTitle.textContent = "Happy Birthday! 🎂🎉";
+    countdownNumber.textContent = holiday === "Christmas" ? "🎄" : "✨";
+    countdownLabel.textContent = holiday === "Christmas" ? "Merry Christmas!" : "Happy New Year!";
   } else {
-    const daysAfter = Math.abs(days);
-    countdownNumber.textContent = "❤️";
-    countdownLabel.textContent = "October 28 birthday wish";
-    introCopy.textContent = `Your birthday was ${daysAfter === 1 ? "yesterday" : `${daysAfter} days ago`}, but this little wish is still for you.`;
-    readButton.textContent = "Open your birthday wish 🎁";
-    messageTitle.textContent = "I hope your birthday was beautiful ❤️";
+    countdownNumber.textContent = "2027";
+    countdownLabel.textContent = "A wish for the year ahead";
   }
 }
 
@@ -97,7 +75,7 @@ function renderStep() {
 
 function launchConfetti() {
   confetti.innerHTML = "";
-  const pieces = ["✨", "🎉", "💖", "🎈", "⭐", "🎂"];
+  const pieces = ["✨", "❄️", "❤️", "🎄", "⭐", "🎊"];
   for (let i = 0; i < 34; i += 1) {
     const piece = document.createElement("span");
     piece.textContent = pieces[Math.floor(Math.random() * pieces.length)];
@@ -109,7 +87,7 @@ function launchConfetti() {
   setTimeout(() => { confetti.innerHTML = ""; }, 5200);
 }
 
-function openBirthdayMessage() {
+function openHolidayMessage() {
   locationModal.hidden = true;
   locationModal.setAttribute("aria-hidden", "true");
   introView.hidden = true;
@@ -133,7 +111,7 @@ skipLocationButton.addEventListener("click", async () => {
   if (!pendingOpen) return;
   pendingOpen = false;
   if (config.enableVisitReceipt) await recordEvent("location_skipped");
-  openBirthdayMessage();
+  openHolidayMessage();
 });
 
 shareCityButton.addEventListener("click", async () => {
@@ -145,14 +123,14 @@ shareCityButton.addEventListener("click", async () => {
   if (config.enableVisitReceipt) await recordEvent("location_city_shared");
   locationStatus.textContent = "City shared. Thank you ❤️";
   pendingOpen = false;
-  setTimeout(openBirthdayMessage, 450);
+  setTimeout(openHolidayMessage, 450);
 });
 
 shareLocationButton.addEventListener("click", () => {
   if (!navigator.geolocation) {
     locationStatus.textContent = "Location sharing is not supported by this browser.";
     if (config.enableVisitReceipt) recordEvent("location_unavailable");
-    setTimeout(() => { pendingOpen = false; openBirthdayMessage(); }, 700);
+    setTimeout(() => { pendingOpen = false; openHolidayMessage(); }, 700);
     return;
   }
 
@@ -172,16 +150,16 @@ shareLocationButton.addEventListener("click", () => {
         });
       }
       pendingOpen = false;
-      setTimeout(openBirthdayMessage, 450);
+      setTimeout(openHolidayMessage, 450);
     },
     async (error) => {
       let eventType = "location_denied";
       if (error && error.code === 2) eventType = "location_unavailable";
       if (error && error.code === 3) eventType = "location_timeout";
-      locationStatus.textContent = "Location was not shared. You can still enjoy the birthday surprise.";
+      locationStatus.textContent = "Location was not shared. You can still enjoy the holiday card.";
       if (config.enableVisitReceipt) await recordEvent(eventType);
       pendingOpen = false;
-      setTimeout(openBirthdayMessage, 650);
+      setTimeout(openHolidayMessage, 650);
     },
     { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
   );
@@ -193,6 +171,7 @@ nextButton.addEventListener("click", () => {
     renderStep();
     return;
   }
+  backButton.disabled = true;
   nextButton.disabled = true;
   nextButton.textContent = "Done ❤️";
   reactionSection.hidden = false;

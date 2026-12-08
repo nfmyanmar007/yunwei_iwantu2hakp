@@ -1,6 +1,6 @@
 :root {
-  --bg: #100d20;
-  --card: rgba(29, 23, 48, .88);
+  --bg: #0d221c;
+  --card: rgba(19, 44, 35, .88);
   --paper: rgba(255,255,255,.94);
   --ink: #fff9fb;
   --muted: #d8c9d9;
@@ -14,18 +14,19 @@ body {
   min-height: 100vh; margin: 0; color: var(--ink);
   font-family: Georgia, "Times New Roman", serif; overflow-x: hidden;
   background:
-    radial-gradient(circle at 18% 15%, rgba(158,133,255,.28), transparent 31%),
+    radial-gradient(circle at 18% 15%, rgba(87,159,125,.28), transparent 31%),
     radial-gradient(circle at 82% 25%, rgba(255,143,180,.22), transparent 32%),
-    linear-gradient(145deg, #0d0a19 0%, #19122d 52%, #100d20 100%);
+    linear-gradient(145deg, #0b211a 0%, #173c30 52%, #0d221c 100%);
 }
 button { font: inherit; }
+[hidden] { display: none !important; }
 .stars { position: fixed; inset: 0; pointer-events:none; opacity:.8; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 36px 36px; mask-image: linear-gradient(to bottom, black, transparent 90%); }
 .glow { position:fixed; width:340px; height:340px; border-radius:50%; filter:blur(70px); opacity:.22; pointer-events:none; }
-.glow-one { top:-120px; left:-130px; background:#a58bff; }
+.glow-one { top:-120px; left:-130px; background:#61aa82; }
 .glow-two { right:-120px; bottom:-150px; background:#ff87b1; }
 .page-shell { position:relative; z-index:2; width:min(100%,680px); min-height:100vh; margin:0 auto; padding:28px 16px 22px; display:grid; align-content:center; gap:12px; }
-.birthday-card { position:relative; min-height:630px; padding:42px 22px 34px; border:1px solid rgba(255,255,255,.15); border-radius:32px; background:var(--card); box-shadow:0 30px 90px rgba(0,0,0,.35); backdrop-filter:blur(18px); overflow:hidden; }
-.birthday-card::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 45%); }
+.holiday-card { position:relative; min-height:630px; padding:42px 22px 34px; border:1px solid rgba(255,255,255,.15); border-radius:32px; background:var(--card); box-shadow:0 30px 90px rgba(0,0,0,.35); backdrop-filter:blur(18px); overflow:hidden; }
+.holiday-card::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 45%); }
 .view { position:relative; z-index:2; max-width:500px; margin:0 auto; animation:fadeUp .55s ease both; }
 #introView { min-height:540px; display:flex; flex-direction:column; justify-content:center; text-align:center; }
 #messageView { padding-top:18px; }
@@ -40,7 +41,7 @@ h3 { font-size:1.55rem; }
 .countdown-label { margin-top:8px; color:#f3e8ed; font-family:Arial,sans-serif; font-size:.92rem; }
 .intro-copy { margin:22px auto 0; max-width:430px; color:#e6d9e5; font-size:1.04rem; line-height:1.72; }
 .primary-button,.secondary-button,.send-response-button,.reaction-button { min-height:52px; border-radius:999px; cursor:pointer; transition:.18s ease; }
-.primary-button,.send-response-button { border:0; color:#201426; font-weight:800; background:linear-gradient(135deg,#ffd990,#ff96b9); box-shadow:0 14px 34px rgba(255,143,180,.18); }
+.primary-button,.send-response-button { border:0; color:#201426; font-weight:800; background:linear-gradient(135deg,#ffd990,#f1c173); box-shadow:0 14px 34px rgba(255,143,180,.18); }
 .primary-button:hover,.secondary-button:hover,.reaction-button:hover,.send-response-button:hover { transform:translateY(-2px); }
 .secondary-button,.reaction-button { border:1px solid rgba(255,255,255,.14); color:#fff; background:rgba(255,255,255,.06); }
 #readButton { align-self:center; min-width:250px; margin-top:28px; padding:13px 25px; }
@@ -72,11 +73,11 @@ h3 { font-size:1.55rem; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(13px); } to { opacity:1; transform:translateY(0); } }
 @keyframes float { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-8px) rotate(4deg); } }
 @keyframes fall { to { transform:translateY(115vh) rotate(720deg); opacity:.2; } }
-@media (min-width:640px) { .page-shell { padding:44px 24px 26px; } .birthday-card { padding:54px 56px 48px; } }
-@media (max-width:430px) { .birthday-card { min-height:600px; padding-inline:18px; border-radius:26px; } .nav-buttons,.reaction-grid { grid-template-columns:1fr; } .gift-icon { right:16px; } }
+@media (min-width:640px) { .page-shell { padding:44px 24px 26px; } .holiday-card { padding:54px 56px 48px; } }
+@media (max-width:430px) { .holiday-card { min-height:600px; padding-inline:18px; border-radius:26px; } .nav-buttons,.reaction-grid { grid-template-columns:1fr; } .gift-icon { right:16px; } }
 .location-modal { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:20px; background:rgba(7,5,15,.78); backdrop-filter:blur(10px); }
 .location-modal[hidden] { display:none; }
-.location-dialog { width:min(100%,430px); padding:28px 24px; border:1px solid rgba(255,255,255,.16); border-radius:26px; background:#201a34; box-shadow:0 30px 90px rgba(0,0,0,.5); text-align:center; }
+.location-dialog { width:min(100%,430px); padding:28px 24px; border:1px solid rgba(255,255,255,.16); border-radius:26px; background:#18372d; box-shadow:0 30px 90px rgba(0,0,0,.5); text-align:center; }
 .location-dialog h2 { font-size:1.8rem; }
 .location-dialog p { color:#ddd0de; font-family:Arial,sans-serif; font-size:.92rem; line-height:1.6; }
 .location-icon { margin-bottom:8px; font-size:2.4rem; }
