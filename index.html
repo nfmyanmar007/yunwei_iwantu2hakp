@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#103327" />
-  <meta name="description" content="ရင်ဝေ့အတွက် ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ဆုတောင်းကတ်လေး" />
-  <title>ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ✨</title>
+  <meta name="description" content="A Christmas and New Year card for you." />
+  <title>Christmas &amp; New Year ✨</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,26 +19,26 @@
       <div class="gift-icon" aria-hidden="true">🎁</div>
 
       <div id="introView" class="view active">
-        <p class="eyebrow">ခရစ္စမတ် ၂၀၂၆ · နှစ်သစ် ၂၀၂၇</p>
-        <h1 id="greeting">ရင်ဝေရေ ✨</h1>
+        <p class="eyebrow">Christmas 2026 · New Year 2027</p>
+        <h1 id="greeting">For you ✨</h1>
 
         <div class="countdown-box" aria-live="polite">
           <div class="countdown-number" id="countdownNumber">—</div>
-          <div class="countdown-label" id="countdownLabel">ခရစ္စမတ် ရောက်ဖို့ ကျန်တဲ့ရက်</div>
+          <div class="countdown-label" id="countdownLabel">until Christmas</div>
         </div>
 
         <p class="intro-copy" id="introCopy">
-          ရင်ဝေ့အတွက် ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ဆုတောင်းကတ်လေး ရေးထားတယ်။
+          I wrote you a little card for Christmas and the year ahead.
         </p>
 
         <button class="primary-button" id="readButton" type="button">
-          ကတ်လေး ဖွင့်ဖတ်မယ် 🎁
+          Open your card 🎁
         </button>
       </div>
 
       <div id="messageView" class="view" hidden>
-        <p class="eyebrow" id="messageEyebrow">ရင်ဝေ့အတွက်</p>
-        <h2 id="messageTitle">ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ဆုတောင်း</h2>
+        <p class="eyebrow" id="messageEyebrow">A note for you</p>
+        <h2 id="messageTitle">Merry Christmas &amp; Happy New Year</h2>
 
         <div class="progress-wrap">
           <div class="progress-text" id="progressText">1 / 1</div>
@@ -46,27 +46,27 @@
         </div>
 
         <div class="step-card">
-          <p class="step-paragraph" id="stepParagraph"></p>
+          <p class="step-paragraph" id="stepParagraph" lang="my"></p>
         </div>
 
         <div class="nav-buttons">
-          <button class="secondary-button" id="backButton" type="button">ပြန်ဖတ်မယ်</button>
-          <button class="primary-button" id="nextButton" type="button">ရှေ့ဆက်ဖတ်မယ်</button>
+          <button class="secondary-button" id="backButton" type="button">Back</button>
+          <button class="primary-button" id="nextButton" type="button">Next</button>
         </div>
 
         <div class="signature" id="signature"></div>
 
         <div id="reactionSection" class="reaction-section" hidden>
           <div class="reaction-divider"></div>
-          <h3>ဒီကတ်လေး ဖတ်ပြီး ရင်ဝေ ပြုံးမိသွားလား။ 😊</h3>
+          <h3>Did this card make you smile? 😊</h3>
           <div class="reaction-grid" id="reactionGrid">
-            <button class="reaction-button" type="button" data-reaction="yes_smile">အင်း ❤️</button>
-            <button class="reaction-button" type="button" data-reaction="of_course">ဒါပေါ့ 😄</button>
+            <button class="reaction-button" type="button" data-reaction="yes_smile">Yes ❤️</button>
+            <button class="reaction-button" type="button" data-reaction="of_course">Of course 😄</button>
           </div>
-          <label class="message-label" for="messageBox">ပြောပြချင်ရင် အခု ဘယ်နိုင်ငံမှာ နေလဲဆိုတာ အောက်မှာ ရေးခဲ့လို့ရတယ်နော်။ အရင်တစ်ခါလို အပြုံးလေးပဲ ပြန်ပို့လည်း ဝမ်းသာပါတယ်။</label>
-          <textarea id="messageBox" class="message-box" maxlength="500" rows="3" placeholder="ရေးချင်တာလေး ရေးခဲ့ပါ…"></textarea>
+          <label class="message-label" for="messageBox">If you’d like, tell me which country you’re in. A smile like last time would make me happy, too.</label>
+          <textarea id="messageBox" class="message-box" maxlength="500" rows="3" placeholder="Write a reply if you like…"></textarea>
           <button class="send-response-button" id="sendResponseButton" type="button" disabled>
-            အဖြေလေး ပို့မယ်
+            Send my reply
           </button>
           <p class="reaction-status" id="reactionStatus" aria-live="polite"></p>
         </div>
@@ -77,11 +77,11 @@
   </main>
 
   <dialog id="locationDialog" class="location-dialog" aria-labelledby="locationTitle" aria-describedby="locationNotice">
-    <h2 id="locationTitle">တည်နေရာ မျှဝေချင်ပါသလား။</h2>
-    <p id="locationNotice">မျှဝေဖို့ ရွေးရင် ကတ်ပို့သူက တည်နေရာကို သိမ်းထားပြီး ကြည့်နိုင်မှာပါ။ မြို့ကို ရွေးရင် IP လိပ်စာနဲ့ မြို့၊ ဒေသနဲ့ နိုင်ငံကို ခန့်မှန်းမှာပါ။ မမျှဝေဘဲလည်း ကတ်ကို ဖတ်လို့ရပါတယ်။</p>
-    <button class="secondary-button location-choice" id="exactChoice" type="button">လက်ရှိတည်နေရာအတိအကျကို ပို့မယ်</button>
-    <button class="secondary-button location-choice" id="cityChoice" type="button">အနီးစပ်ဆုံး မြို့ကိုပဲ ပို့မယ်</button>
-    <button class="secondary-button location-choice" id="skipChoice" type="button" autofocus>မမျှဝေဘဲ ကတ်ဖတ်မယ်</button>
+    <h2 id="locationTitle">Would you like to share your location?</h2>
+    <p id="locationNotice">If you share, the sender can save and view your location. The city option uses your IP address to estimate your city, region, and country. You can skip this and read the card.</p>
+    <button class="secondary-button location-choice" id="exactChoice" type="button">Share my exact location</button>
+    <button class="secondary-button location-choice" id="cityChoice" type="button">Share my approximate city</button>
+    <button class="secondary-button location-choice" id="skipChoice" type="button" autofocus>Skip and read the card</button>
     <p id="locationFeedback" role="status"></p>
   </dialog>
 

@@ -1,6 +1,5 @@
 const config = {
-  herName: "ရင်ဝေ",
-  myName: "အဝေးက ရင်ဝေ့ရဲ့ ခရီးဖော်",
+  myName: "Your Virtual Travel Mate",
   linkId: "christmas-2026-new-year-2027",
   enableVisitReceipt: true,
   paragraphs: [
@@ -16,7 +15,6 @@ const config = {
 const introView = document.getElementById("introView");
 const messageView = document.getElementById("messageView");
 const readButton = document.getElementById("readButton");
-const greeting = document.getElementById("greeting");
 const signature = document.getElementById("signature");
 const countdownNumber = document.getElementById("countdownNumber");
 const countdownLabel = document.getElementById("countdownLabel");
@@ -42,16 +40,15 @@ function updateCountdown(now = new Date()) {
   const newYear = Date.UTC(2027, 0, 1);
   const holiday = today <= christmas ? "Christmas" : "New Year";
   const days = ((today <= christmas ? christmas : newYear) - today) / 86400000;
-  greeting.textContent = config.herName + " ✨";
   if (days > 0) {
-    countdownNumber.textContent = days.toLocaleString("my-MM");
-    countdownLabel.textContent = (holiday === "Christmas" ? "ခရစ္စမတ်" : "နှစ်သစ်") + " ရောက်ဖို့ ကျန်တဲ့ရက်";
+    countdownNumber.textContent = String(days);
+    countdownLabel.textContent = `${days === 1 ? "day" : "days"} until ${holiday}`;
   } else if (days === 0) {
     countdownNumber.textContent = holiday === "Christmas" ? "🎄" : "✨";
-    countdownLabel.textContent = holiday === "Christmas" ? "ပျော်ရွှင်စရာ ခရစ္စမတ်ပါ။" : "ပျော်ရွှင်စရာ နှစ်သစ်ပါ။";
+    countdownLabel.textContent = holiday === "Christmas" ? "Merry Christmas!" : "Happy New Year!";
   } else {
-    countdownNumber.textContent = "၂၀၂၇";
-    countdownLabel.textContent = "နှစ်သစ်အတွက် ဆုတောင်းစကား";
+    countdownNumber.textContent = "2027";
+    countdownLabel.textContent = "A wish for the year ahead";
   }
 }
 
@@ -61,7 +58,7 @@ function renderStep() {
   progressText.textContent = `${currentStep + 1} / ${total}`;
   progressFill.style.width = `${((currentStep + 1) / total) * 100}%`;
   backButton.disabled = currentStep === 0;
-  nextButton.textContent = currentStep === total - 1 ? "အဆုံးသတ် ✨" : "ရှေ့ဆက်ဖတ်မယ်";
+  nextButton.textContent = currentStep === total - 1 ? "Finish ✨" : "Next";
 }
 
 function launchConfetti() {
@@ -121,19 +118,19 @@ async function shareLocation(eventType, details = {}) {
   if (!locationDialog.open) return;
   setLocationBusy(true);
   skipChoice.disabled = true;
-  locationFeedback.textContent = "ပို့နေပါတယ်…";
+  locationFeedback.textContent = "Sending…";
   const saved = await recordEvent(eventType, details);
   if (saved) return continueToCard();
   skipChoice.disabled = false;
   setLocationBusy(false);
-  locationFeedback.textContent = "ပို့လို့မရသေးပါ။ ပြန်စမ်းနိုင်ပါတယ်၊ ဒါမှမဟုတ် မမျှဝေဘဲ ဖတ်နိုင်ပါတယ်။";
+  locationFeedback.textContent = "Couldn’t send your location. Try again or skip to read the card.";
 }
 
 cityChoice.addEventListener("click", () => shareLocation("location_city_shared"));
 exactChoice.addEventListener("click", () => {
   if (!navigator.geolocation) return continueToCard();
   setLocationBusy(true);
-  locationFeedback.textContent = "တည်နေရာ မျှဝေဖို့ သင့်စက်ရဲ့ ခွင့်ပြုချက်ကို စောင့်နေပါတယ်…";
+  locationFeedback.textContent = "Waiting for location permission from your device…";
   navigator.geolocation.getCurrentPosition(
     ({ coords }) => shareLocation("location_shared", {
       gpsLatitude: coords.latitude,
@@ -153,7 +150,7 @@ nextButton.addEventListener("click", () => {
   }
   backButton.disabled = true;
   nextButton.disabled = true;
-  nextButton.textContent = "ဖတ်ပြီးပါပြီ ❤️";
+  nextButton.textContent = "Done ❤️";
   reactionSection.hidden = false;
   launchConfetti();
   setTimeout(() => reactionSection.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
@@ -172,14 +169,14 @@ reactionGrid.querySelectorAll(".reaction-button").forEach((button) => {
     button.classList.add("selected");
     selectedReaction = button.dataset.reaction;
     sendResponseButton.disabled = false;
-    reactionStatus.textContent = "အသင့်ဖြစ်ရင် ပို့လို့ရပါပြီ။";
+    reactionStatus.textContent = "Send your reply whenever you’re ready.";
   });
 });
 
 sendResponseButton.addEventListener("click", async () => {
   if (!selectedReaction) return;
   sendResponseButton.disabled = true;
-  reactionStatus.textContent = "ပို့နေပါတယ်…";
+  reactionStatus.textContent = "Sending…";
   try {
     const message = messageBox.value.trim().slice(0, 500);
     const response = await fetch("/api/visit", {
@@ -190,10 +187,10 @@ sendResponseButton.addEventListener("click", async () => {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.ok || !data.stored) throw new Error(data.error || "Could not send");
-    reactionStatus.textContent = "ပို့ပြီးပါပြီ ❤️";
+    reactionStatus.textContent = "Reply sent ❤️";
     reactionGrid.querySelectorAll(".reaction-button").forEach((item) => { item.disabled = true; });
   } catch (_) {
-    reactionStatus.textContent = "ပို့လို့မရသေးပါ။ ပြန်ပို့ကြည့်ပါနော်။";
+    reactionStatus.textContent = "Couldn’t send your reply. Please try again.";
     sendResponseButton.disabled = false;
   }
 });
