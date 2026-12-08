@@ -84,11 +84,6 @@ function openHolidayMessage() {
   if (config.enableVisitReceipt) recordEvent("message_revealed");
 }
 
-document.getElementById("skipChoice").addEventListener("click", () => {
-  openHolidayMessage();
-  recordEvent("location_skipped");
-});
-
 document.getElementById("cityChoice").addEventListener("click", async () => {
   openHolidayMessage();
   const stored = await recordEvent("location_city_shared");

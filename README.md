@@ -4,7 +4,7 @@ A personal holiday card for ရင်ဝေ. The countdown follows the visitor�
 
 ## Holiday card replies
 
-The invitation has one split control. Both choices open the wish immediately. The city-sharing half sends an IP-based location request after the tap. The private half opens without a location lookup. After the sixth wish the reader can send a smile and an optional reply.
+One Burmese button opens the wish immediately and requests IP-based city sharing. The notice above it explains what the sender can see. After the sixth wish the reader can send a smile and an optional reply.
 
 ## What changed from Version 4
 
