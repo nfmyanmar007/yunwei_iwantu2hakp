@@ -3,24 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#103327" />
+  <meta name="theme-color" content="#12392e" />
   <meta name="description" content="A Christmas and New Year card for you." />
   <title>Christmas &amp; New Year ✨</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>
-  <div class="glow glow-one" aria-hidden="true"></div>
-  <div class="glow glow-two" aria-hidden="true"></div>
   <div id="confetti" class="confetti" aria-hidden="true"></div>
 
   <main class="page-shell">
     <section class="holiday-card">
-      <div class="gift-icon" aria-hidden="true">🎁</div>
 
       <div id="introView" class="view active">
+        <div class="ornaments" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="eyebrow">Christmas 2026 · New Year 2027</p>
-        <h1 id="greeting">For you ✨</h1>
+        <h1 id="greeting">For you.</h1>
 
         <div class="countdown-box" aria-live="polite">
           <div class="countdown-number" id="countdownNumber">—</div>
@@ -32,7 +29,7 @@
         </p>
 
         <button class="primary-button" id="readButton" type="button">
-          Open your card 🎁
+          Open your card <span aria-hidden="true">→</span>
         </button>
       </div>
 
