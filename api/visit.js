@@ -85,12 +85,28 @@ module.exports = async function handler(req, res) {
   const linkId = clean(req.body?.linkId || "christmas-2026-new-year-2027", 80).replace(/ /g, "");
   const eventType = clean(req.body?.eventType || "", 40).replace(/ /g, "");
   const reaction = clean(req.body?.reaction || "", 40).replace(/ /g, "");
-  const message = clean(req.body?.message || "", 500) || null;
+  const message = typeof req.body?.message === "string" ? req.body.message.trim().slice(0, 500) || null : null;
   const browserTimezone = clean(req.body?.browserTimezone || "", 100) || null;
   const browserLanguage = clean(req.body?.browserLanguage || "", 40) || null;
   const gpsLatitude = numberOrNull(req.body?.gpsLatitude, -90, 90);
   const gpsLongitude = numberOrNull(req.body?.gpsLongitude, -180, 180);
   const gpsAccuracy = numberOrNull(req.body?.gpsAccuracy, 0, 100000);
+
+  if (eventType === "country_submitted") {
+    const country = req.body?.country;
+    if (!linkId || typeof country !== "string" || !country.trim() || country.length > 80) {
+      return res.status(400).json({ ok: false, error: "Enter a country name." });
+    }
+    // Reuse the existing location row type while storing only the visitor's own text.
+    try {
+      const result = await insertRow(supabaseUrl, serviceRoleKey, {
+        link_id: linkId, event_type: "location_city_shared", country: country.trim()
+      });
+      return res.status(result.ok ? 200 : 500).json({ ok: result.ok, stored: result.ok });
+    } catch {
+      return res.status(500).json({ ok: false, stored: false });
+    }
+  }
 
   if (!linkId || !ALLOWED_EVENTS.has(eventType)) return res.status(400).json({ ok: false, error: "Invalid event." });
   if (eventType === "response_sent" && reaction && !ALLOWED_REACTIONS.has(reaction)) {

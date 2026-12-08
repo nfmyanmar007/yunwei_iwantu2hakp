@@ -4,7 +4,7 @@ A personal holiday card for ရင်ဝေ. The countdown follows the visitor�
 
 ## Holiday card replies
 
-Opening the card leads straight to the first wish. After the sixth wish the reader may send just a smile or add a written reply, including their country if they wish. The holiday card does not request device location or look up a city. Earlier location-handling notes below describe the birthday version.
+Opening the card leads straight to the first wish. After the sixth wish the reader may send just a smile or add a written reply, including their country if they wish. A separate optional form lets the reader enter and confirm a country name for the sender. Canceling sends nothing. The holiday card does not request device location or look up a city. Earlier location-handling notes below describe the birthday version.
 
 ## What changed from Version 4
 

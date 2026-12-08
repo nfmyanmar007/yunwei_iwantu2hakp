@@ -157,3 +157,36 @@ async function recordEvent(eventType) {
 if (config.myName) signature.textContent = `— ${config.myName}`;
 updateCountdown();
 if (config.enableVisitReceipt) recordEvent("page_opened");
+
+const countryChoice = document.getElementById("countryChoice");
+const countryForm = document.getElementById("countryForm");
+const countryName = document.getElementById("countryName");
+const countryStatus = document.getElementById("countryStatus");
+
+document.getElementById("cancelCountry").addEventListener("click", () => {
+  countryForm.reset();
+  countryChoice.open = false;
+  countryStatus.textContent = "";
+});
+
+countryForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const country = countryName.value.trim();
+  if (!country || countryForm.hidden) return;
+  countryForm.hidden = true;
+  countryStatus.textContent = "ပို့နေပါတယ်…";
+  try {
+    const response = await fetch("/api/visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ linkId: config.linkId, eventType: "country_submitted", country })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.stored) throw new Error("Country could not be saved");
+    countryChoice.hidden = true;
+    countryStatus.textContent = country + " — ကတ်ပို့သူထံ ပို့ပြီးပါပြီ။";
+  } catch {
+    countryForm.hidden = false;
+    countryStatus.textContent = "ပို့လို့မရသေးပါ။ ပြန်ပို့ကြည့်ပါနော်။";
+  }
+});

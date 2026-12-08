@@ -41,9 +41,9 @@
       <div><span class="key">Card opened:</span> ${data.messageRevealed?'Yes':'Not yet'}</div>
       <div><span class="key">Last opened:</span> ${data.lastOpenedAt?esc(new Date(data.lastOpenedAt).toLocaleString()):'—'}</div>
       <div class="divider"></div>
-      <div><span class="key">Location choice:</span> ${esc(permissionLabels[data.locationPermission]||'Not chosen yet')}</div>
+      <div><span class="key">Location choice:</span> ${esc(permissionLabels[data.locationPermission]||(data.country && !data.city && !data.region ? 'Country only' : 'Not chosen yet'))}</div>
       ${coords?`<div><span class="key">Exact coordinates:</span> <span class="coords">${esc(coords)}</span></div><div><span class="key">Accuracy:</span> ${data.gpsAccuracy!==null?`±${esc(Math.round(data.gpsAccuracy))} meters`:'—'}</div><div><a href="https://www.google.com/maps?q=${encodeURIComponent(data.gpsLatitude+','+data.gpsLongitude)}" target="_blank" rel="noopener" style="color:#ffd990">Open in Google Maps</a></div>`:''}
-      ${city?`<div><span class="key">Approximate city:</span> ${esc(city)}</div>`:''}
+      ${city?`<div><span class="key">${data.country && !data.city && !data.region ? "Shared country" : "Approximate location"}:</span> ${esc(city)}</div>`:''}
       ${!coords&&!city?'<div class="small">No location shared.</div>':''}
       <div class="divider"></div>
       <div><span class="key">Her answer:</span> ${data.responseReceived?esc(reactionLabels[data.latestReaction]||data.latestReaction):'No answer sent'}</div>

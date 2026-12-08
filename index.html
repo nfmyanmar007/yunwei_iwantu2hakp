@@ -69,6 +69,17 @@
             အဖြေလေး ပို့မယ်
           </button>
           <p class="reaction-status" id="reactionStatus" aria-live="polite"></p>
+          <details id="countryChoice">
+            <summary>အခုရောက်နေတဲ့ နိုင်ငံကို မျှဝေချင်ပါသလား။</summary>
+            <form id="countryForm">
+              <label class="message-label" for="countryName">မျှဝေချင်ရင် နိုင်ငံအမည်ကို ရေးပေးပါ။</label>
+              <input class="message-box" id="countryName" maxlength="80" required />
+              <p>အောက်က ခလုတ်ကို နှိပ်မှ ရေးထားတဲ့ နိုင်ငံအမည်ကို ကတ်ပို့သူထံ ပို့ပြီး သိမ်းထားမှာပါ။ မမျှဝေချင်ရင် ကျော်သွားလို့ရပါတယ်။</p>
+              <button class="secondary-button" type="submit">ဒီနိုင်ငံအမည်ကို ပို့ဖို့ ခွင့်ပြုမယ်</button>
+              <button class="secondary-button" type="button" id="cancelCountry">မမျှဝေတော့ပါ</button>
+            </form>
+          </details>
+          <p class="reaction-status" id="countryStatus" aria-live="polite"></p>
         </div>
       </div>
     </section>
