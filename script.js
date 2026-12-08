@@ -14,7 +14,6 @@ const config = {
 
 const introView = document.getElementById("introView");
 const messageView = document.getElementById("messageView");
-const readButton = document.getElementById("readButton");
 const signature = document.getElementById("signature");
 const countdownNumber = document.getElementById("countdownNumber");
 const countdownLabel = document.getElementById("countdownLabel");
@@ -78,68 +77,24 @@ function launchConfetti() {
 function openHolidayMessage() {
   introView.hidden = true;
   messageView.hidden = false;
+  document.getElementById("messageTitle").focus();
   currentStep = 0;
   renderStep();
   launchConfetti();
   if (config.enableVisitReceipt) recordEvent("message_revealed");
 }
 
-const locationDialog = document.getElementById("locationDialog");
-const exactChoice = document.getElementById("exactChoice");
-const cityChoice = document.getElementById("cityChoice");
-const skipChoice = document.getElementById("skipChoice");
-const locationFeedback = document.getElementById("locationFeedback");
-
-readButton.addEventListener("click", () => locationDialog.showModal());
-
-function setLocationBusy(busy) {
-  exactChoice.disabled = busy;
-  cityChoice.disabled = busy;
-}
-
-function continueToCard() {
-  if (!locationDialog.open) return;
-  locationDialog.close();
+document.getElementById("skipChoice").addEventListener("click", () => {
   openHolidayMessage();
-}
-
-function skipLocation() {
   recordEvent("location_skipped");
-  continueToCard();
-}
-
-skipChoice.addEventListener("click", skipLocation);
-locationDialog.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  if (!skipChoice.disabled) skipLocation();
 });
 
-async function shareLocation(eventType, details = {}) {
-  if (!locationDialog.open) return;
-  setLocationBusy(true);
-  skipChoice.disabled = true;
-  locationFeedback.textContent = "Sending…";
-  const saved = await recordEvent(eventType, details);
-  if (saved) return continueToCard();
-  skipChoice.disabled = false;
-  setLocationBusy(false);
-  locationFeedback.textContent = "Couldn’t send your location. Try again or skip to read the card.";
-}
-
-cityChoice.addEventListener("click", () => shareLocation("location_city_shared"));
-exactChoice.addEventListener("click", () => {
-  if (!navigator.geolocation) return continueToCard();
-  setLocationBusy(true);
-  locationFeedback.textContent = "Waiting for location permission from your device…";
-  navigator.geolocation.getCurrentPosition(
-    ({ coords }) => shareLocation("location_shared", {
-      gpsLatitude: coords.latitude,
-      gpsLongitude: coords.longitude,
-      gpsAccuracy: coords.accuracy
-    }),
-    () => continueToCard(),
-    { enableHighAccuracy: true, maximumAge: 0, timeout: 12000 }
-  );
+document.getElementById("cityChoice").addEventListener("click", async () => {
+  openHolidayMessage();
+  const stored = await recordEvent("location_city_shared");
+  document.getElementById("cityFeedback").textContent = stored
+    ? "ခန့်မှန်းထားတဲ့ တည်နေရာကို မျှဝေပြီးပါပြီ။"
+    : "တည်နေရာ မျှဝေမှုကို အတည်မပြုနိုင်ပါ။";
 });
 
 nextButton.addEventListener("click", () => {

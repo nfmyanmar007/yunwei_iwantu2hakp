@@ -28,14 +28,16 @@
           I wrote you a little card for Christmas and the year ahead.
         </p>
 
-        <button class="primary-button" id="readButton" type="button">
-          Open your card <span aria-hidden="true">→</span>
-        </button>
+        <p class="city-note" id="cityNotice" lang="my">မြို့မျှဝေပြီး ဖွင့်ရင် ကတ်ပို့သူက မင်းရဲ့ IP လိပ်စာကနေ ခန့်မှန်းထားတဲ့ မြို့၊ ဒေသနဲ့ နိုင်ငံကို သိနိုင်မယ်။ သီးသန့်ဖွင့်ရင် တည်နေရာကို မမျှဝေပါဘူး။</p>
+        <div class="open-choices" role="group" lang="my" aria-label="ကတ်ဖွင့်ရန်" aria-describedby="cityNotice">
+          <button id="cityChoice" type="button">မြို့မျှဝေပြီး ဖွင့်မယ်</button>
+          <button id="skipChoice" type="button">သီးသန့် ဖွင့်မယ်</button>
+        </div>
       </div>
 
       <div id="messageView" class="view" hidden>
         <p class="eyebrow" id="messageEyebrow">A note for you</p>
-        <h2 id="messageTitle">Merry Christmas &amp; Happy New Year</h2>
+        <h2 tabindex="-1" id="messageTitle">Merry Christmas &amp; Happy New Year</h2>
 
         <div class="progress-wrap">
           <div class="progress-text" id="progressText">1 / 1</div>
@@ -51,6 +53,7 @@
           <button class="primary-button" id="nextButton" type="button">Next</button>
         </div>
 
+        <p id="cityFeedback" class="city-note" lang="my" role="status"></p>
         <div class="signature" id="signature"></div>
 
         <div id="reactionSection" class="reaction-section" hidden>
@@ -72,15 +75,6 @@
 
     
   </main>
-
-  <dialog id="locationDialog" class="location-dialog" aria-labelledby="locationTitle" aria-describedby="locationNotice">
-    <h2 id="locationTitle">Would you like to share your location?</h2>
-    <p id="locationNotice">If you share, the sender can save and view your location. The city option uses your IP address to estimate your city, region, and country. You can skip this and read the card.</p>
-    <button class="secondary-button location-choice" id="exactChoice" type="button">Share my exact location</button>
-    <button class="secondary-button location-choice" id="cityChoice" type="button">Share my approximate city</button>
-    <button class="secondary-button location-choice" id="skipChoice" type="button" autofocus>Skip and read the card</button>
-    <p id="locationFeedback" role="status"></p>
-  </dialog>
 
   <script src="script.js"></script>
 </body>

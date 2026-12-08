@@ -119,8 +119,14 @@ button {
 button:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--gold); }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 3px solid #9b611e; outline-offset: 3px; }
-#readButton { min-width: min(100%, 220px); }
-#readButton span { margin-left: 1em; }
+.city-note, .open-choices button { font: 1rem/1.9 "Myanmar Text", "Noto Sans Myanmar", "Pyidaungsu", sans-serif; }
+.city-note { color: var(--muted); }
+.city-note:empty { display: none; }
+.open-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.open-choices button { padding: 10px 6px; overflow-wrap: anywhere; }
+.open-choices button:first-child { border-radius: 6px 0 0 6px; }
+.open-choices button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.open-choices button:focus-visible { position: relative; z-index: 1; }
 .progress-wrap { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
 .progress-text { color: var(--muted); }
 .progress-bar { flex: 1; height: 3px; background: #ddd0b5; }
@@ -131,14 +137,10 @@ button:disabled { opacity: .5; cursor: default; }
 .signature { margin-top: 20px; text-align: right; font-style: italic; color: var(--muted); }
 .reaction-divider { border-top: 1px solid var(--line); margin: 26px 0; }
 .reaction-grid { margin: 16px 0; }
-.message-label, .reaction-status, .location-dialog p { font: .95rem/1.6 var(--sans); color: var(--muted); }
+.message-label, .reaction-status { font: .95rem/1.6 var(--sans); color: var(--muted); }
 .message-box { width: 100%; margin-block: 8px; padding: 12px; border: 1px solid #aa9e86; border-radius: 5px; font: 1rem/1.6 var(--sans); background: var(--paper); color: var(--ink); resize: vertical; }
-.send-response-button, .location-choice { width: 100%; }
-.reaction-status:empty, #locationFeedback:empty { display: none; }
-.location-dialog { width: min(430px, calc(100% - 32px)); max-height: 90vh; padding: clamp(20px, 5vw, 32px); overflow: auto; color: var(--ink); }
-.location-dialog h2 { font-size: 2rem; }
-.location-dialog::backdrop { background: #0a261fd9; }
-.location-choice { margin-top: 8px; }
+.send-response-button { width: 100%; }
+.reaction-status:empty { display: none; }
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
 .confetti span { position: absolute; top: -50px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(115vh) rotate(360deg); opacity: 0; } }

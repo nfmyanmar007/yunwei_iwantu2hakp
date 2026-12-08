@@ -4,7 +4,7 @@ A personal holiday card for ရင်ဝေ. The countdown follows the visitor�
 
 ## Holiday card replies
 
-Tapping Open shows the location choices. Exact sharing requests device permission. City sharing estimates a city, region and country from the IP address. Skipping or declining opens the wish without sharing location. After the sixth wish the reader can send a smile and an optional reply.
+The invitation has one split control. Both choices open the wish immediately. The city-sharing half sends an IP-based location request after the tap. The private half opens without a location lookup. After the sixth wish the reader can send a smile and an optional reply.
 
 ## What changed from Version 4
 
