@@ -2,17 +2,9 @@
 
 A personal holiday card for ရင်ဝေ. The countdown follows the visitor’s local date through Christmas and then New Year. The six-part wish can be read anytime, including after January 1.
 
-## How location sharing works now
+## Holiday card replies
 
-When the visitor presses **Open your holiday card 🎁**, she's shown three options, all equally easy to pick:
-
-- **Share exact location** → the browser's own geolocation permission prompt appears. If she allows it, her latitude, longitude, and the browser-reported accuracy are saved.
-- **Share my city only** → an approximate city/region/country is looked up from her IP address, *only because she tapped this button*. No postal code or coordinates are stored for this path.
-- **Don't share location** → nothing location-related is recorded. The page continues normally.
-
-There is no background or automatic location lookup anywhere else in the page. `page_opened` only records that the page was opened, with no geo data attached.
-
-She can also leave an optional written reply alongside her reaction, which is often more useful than coordinates anyway.
+Opening the card leads straight to the first wish. After the sixth wish the reader may send just a smile or add a written reply, including their country if they wish. The holiday card does not request device location or look up a city. Earlier location-handling notes below describe the birthday version.
 
 ## What changed from Version 4
 
@@ -116,8 +108,8 @@ alter table public.apology_visits
 1. Run the SQL above.
 2. Deploy the card to Vercel.
 3. Open the holiday link over HTTPS.
-4. Press **Open your holiday card 🎁**.
-5. Try each of the three location options in turn and confirm the dialog's behavior matches what it says.
-6. Open `/status.html` and confirm it only shows what you actually shared in step 5.
+4. Open the card and read all six wishes.
+5. Try a smile-only reply or enter text before sending.
+6. Check the response on `/status.html`.
 
 Default holiday link ID: `christmas-2026-new-year-2027`. To review the previous birthday card, enter `oct28-birthday-01` in the status dashboard.

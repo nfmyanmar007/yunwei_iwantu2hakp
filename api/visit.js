@@ -128,7 +128,7 @@ module.exports = async function handler(req, res) {
 
   try {
     let result = await insertRow(supabaseUrl, serviceRoleKey, fullPayload);
-    if (!result.ok) {
+    if (!result.ok && !message) {
       // Older schema without the newest columns yet — degrade gracefully.
       const minimal = { link_id: linkId, event_type: eventType };
       if (eventType === "response_sent" && reaction) minimal.reaction = reaction;

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#103327" />
-  <meta name="description" content="A Christmas card and a wish for the new year, for ရင်ဝေ." />
-  <title>Christmas &amp; New Year ✨</title>
+  <meta name="description" content="ရင်ဝေ့အတွက် ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ဆုတောင်းကတ်လေး" />
+  <title>ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ✨</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,26 +19,26 @@
       <div class="gift-icon" aria-hidden="true">🎁</div>
 
       <div id="introView" class="view active">
-        <p class="eyebrow">Christmas 2026 · New Year 2027</p>
-        <h1 id="greeting">For you ✨</h1>
+        <p class="eyebrow">ခရစ္စမတ် ၂၀၂၆ · နှစ်သစ် ၂၀၂၇</p>
+        <h1 id="greeting">ရင်ဝေရေ ✨</h1>
 
         <div class="countdown-box" aria-live="polite">
           <div class="countdown-number" id="countdownNumber">—</div>
-          <div class="countdown-label" id="countdownLabel">until Christmas</div>
+          <div class="countdown-label" id="countdownLabel">ခရစ္စမတ် ရောက်ဖို့ ကျန်တဲ့ရက်</div>
         </div>
 
         <p class="intro-copy" id="introCopy">
-          I wrote you a card for Christmas and the year ahead. Open it whenever you like.
+          ရင်ဝေ့အတွက် ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ဆုတောင်းကတ်လေး ရေးထားတယ်။
         </p>
 
         <button class="primary-button" id="readButton" type="button">
-          Open your holiday card 🎁
+          ကတ်လေး ဖွင့်ဖတ်မယ် 🎁
         </button>
       </div>
 
       <div id="messageView" class="view" hidden>
-        <p class="eyebrow" id="messageEyebrow">A holiday note for ရင်ဝေ</p>
-        <h2 id="messageTitle">Merry Christmas &amp; Happy New Year</h2>
+        <p class="eyebrow" id="messageEyebrow">ရင်ဝေ့အတွက်</p>
+        <h2 id="messageTitle">ခရစ္စမတ်နဲ့ နှစ်သစ်ကူး ဆုတောင်း</h2>
 
         <div class="progress-wrap">
           <div class="progress-text" id="progressText">1 / 1</div>
@@ -50,24 +50,23 @@
         </div>
 
         <div class="nav-buttons">
-          <button class="secondary-button" id="backButton" type="button">Back</button>
-          <button class="primary-button" id="nextButton" type="button">Next</button>
+          <button class="secondary-button" id="backButton" type="button">ပြန်ဖတ်မယ်</button>
+          <button class="primary-button" id="nextButton" type="button">ရှေ့ဆက်ဖတ်မယ်</button>
         </div>
 
         <div class="signature" id="signature"></div>
 
         <div id="reactionSection" class="reaction-section" hidden>
           <div class="reaction-divider"></div>
-          <p class="reaction-eyebrow">One last tiny question 😊</p>
-          <h3>ဒီဟာလေးကြောင့် ရင်ဝေ ပြုံးမိသွားလား</h3>
+          <h3>ဒီကတ်လေး ဖတ်ပြီး ရင်ဝေ ပြုံးမိသွားလား။ 😊</h3>
           <div class="reaction-grid" id="reactionGrid">
             <button class="reaction-button" type="button" data-reaction="yes_smile">အင်း ❤️</button>
             <button class="reaction-button" type="button" data-reaction="of_course">ဒါပေါ့ 😄</button>
           </div>
-          <label class="message-label" for="messageBox">Want to say anything back? (optional)</label>
-          <textarea id="messageBox" class="message-box" maxlength="500" rows="3" placeholder="Write a reply if you'd like..."></textarea>
+          <label class="message-label" for="messageBox">ပြောပြချင်ရင် အခု ဘယ်နိုင်ငံမှာ နေလဲဆိုတာ အောက်မှာ ရေးခဲ့လို့ရတယ်နော်။ အရင်တစ်ခါလို အပြုံးလေးပဲ ပြန်ပို့လည်း ဝမ်းသာပါတယ်။</label>
+          <textarea id="messageBox" class="message-box" maxlength="500" rows="3" placeholder="ရေးချင်တာလေး ရေးခဲ့ပါ…"></textarea>
           <button class="send-response-button" id="sendResponseButton" type="button" disabled>
-            Send my answer
+            အဖြေလေး ပို့မယ်
           </button>
           <p class="reaction-status" id="reactionStatus" aria-live="polite"></p>
         </div>
@@ -76,18 +75,6 @@
 
     
   </main>
-
-  <div id="locationModal" class="location-modal" hidden aria-hidden="true">
-    <div class="location-dialog" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
-      <div class="location-icon" aria-hidden="true">📍</div>
-      <h2 id="locationTitle">Share your location?</h2>
-      <p>You can share your exact device location, just your approximate city, or nothing at all. Your wish opens whichever option you choose.</p>
-      <button id="shareLocationButton" class="primary-button location-choice" type="button">Share exact location</button>
-      <button id="shareCityButton" class="secondary-button location-choice" type="button">Share my city only</button>
-      <button id="skipLocationButton" class="secondary-button location-choice" type="button">Don't share location</button>
-      <p id="locationStatus" class="location-status" aria-live="polite"></p>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>

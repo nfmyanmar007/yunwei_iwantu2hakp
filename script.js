@@ -1,15 +1,15 @@
 const config = {
   herName: "ရင်ဝေ",
-  myName: "Your Virtual Travel Mate",
+  myName: "အဝေးက ရင်ဝေ့ရဲ့ ခရီးဖော်",
   linkId: "christmas-2026-new-year-2027",
   enableVisitReceipt: true,
   paragraphs: [
-    "ရင်ဝေ, if I could send you a little parcel this Christmas, I’d tuck this note inside. 🎁",
-    "My Christmas wish for you is simple. I hope there’s a place at the table beside someone who makes you laugh, and plenty of time to sit there together.",
-    "စကားတွေ အများကြီး မပြောဖြစ်ရင်တောင် ရင်ဝေ့ကို သတိရနေပါတယ်။ ဒီခရစ္စမတ်မှာ ချစ်ရတဲ့သူတွေနဲ့ ပျော်ပျော်ရွှင်ရွှင် ဖြတ်သန်းနိုင်ပါစေ။ 🎄",
-    "For 2027, I hope you get to take that trip you keep thinking about. And if you find a view you love, save a little story for your virtual travel mate.",
-    "နှစ်သစ်မှာ ရင်ဝေ သွားချင်တဲ့နေရာတွေကို ရောက်ပါစေ။ ဘယ်ကိုပဲ ရောက်ရောက် ကိုယ့်အကြောင်းကို ပြောပြချင်တဲ့အခါ နားထောင်ပေးမယ့်သူ ဒီမှာရှိတယ်နော်။",
-    "Merry Christmas and Happy New Year, ရင်ဝေ. Wherever 2027 takes you, I’m glad our paths crossed. ❤️"
+    "ရင်ဝေရေ၊ မွေးနေ့တုန်းက ပို့လိုက်တဲ့ ကတ်လေးကို ဖတ်ပြီး အပြုံးလေးနဲ့ ပြန်ဖြေပေးခဲ့တာ မှတ်မိလား။ အဲဒီအပြုံးလေးကို မြင်ရတော့ တကယ်ဝမ်းသာခဲ့တယ်။ 😊",
+    "ဒီခရစ္စမတ်ရောက်တော့ ရင်ဝေ့ကို သတိရမိလို့ ကတ်လေးတစ်စောင် ထပ်ရေးလိုက်တယ်။ ဒီစာလေးလည်း ရင်ဝေ့ဆီ ရောက်သွားရင် ဝမ်းသာမှာပါ။ 🎄",
+    "ရင်ဝေရေ၊ နေကောင်းလား။ ဒီခရစ္စမတ်မှာ စိတ်အေးလက်အေး အနားယူရပြီး ရင်ဝေချစ်ရတဲ့သူတွေနဲ့ ရယ်ရယ်မောမော စကားပြောဖြစ်ပါစေလို့ ဆုတောင်းပေးတယ်။",
+    "လာမယ့် ၂၀၂၇ ခုနှစ်မှာ ရင်ဝေ မျှော်လင့်ထားတဲ့အရာလေးတွေ တစ်ခုပြီးတစ်ခု ပြည့်လာပါစေ။ သွားချင်တဲ့နေရာတွေကိုလည်း ရောက်ဖြစ်ပါစေ။ ✨",
+    "တစ်နေ့နေ့မှာ အေးအေးဆေးဆေး စကားပြန်ပြောဖြစ်ရင် ရင်ဝေ ပြောပြချင်တဲ့အကြောင်းလေးတွေ နားထောင်ချင်တယ်။ ဒီနေ့တော့ ဒီကတ်လေးဖတ်ရင်း ခဏလောက် ပြုံးမိရင်ပဲ ဝမ်းသာပါပြီ။",
+    "ပျော်ရွှင်စရာ ခရစ္စမတ်နဲ့ မင်္ဂလာရှိတဲ့ နှစ်သစ်လေး ဖြစ်ပါစေ၊ ရင်ဝေရေ။ ဘယ်အရပ်မှာပဲ ရှိနေပါစေ၊ ကျန်းမာပြီး စိတ်ချမ်းသာပါစေ။ ❤️"
   ]
 };
 
@@ -18,9 +18,6 @@ const messageView = document.getElementById("messageView");
 const readButton = document.getElementById("readButton");
 const greeting = document.getElementById("greeting");
 const signature = document.getElementById("signature");
-const messageTitle = document.getElementById("messageTitle");
-const messageEyebrow = document.getElementById("messageEyebrow");
-const introCopy = document.getElementById("introCopy");
 const countdownNumber = document.getElementById("countdownNumber");
 const countdownLabel = document.getElementById("countdownLabel");
 const stepParagraph = document.getElementById("stepParagraph");
@@ -33,16 +30,10 @@ const reactionGrid = document.getElementById("reactionGrid");
 const sendResponseButton = document.getElementById("sendResponseButton");
 const reactionStatus = document.getElementById("reactionStatus");
 const confetti = document.getElementById("confetti");
-const locationModal = document.getElementById("locationModal");
-const shareLocationButton = document.getElementById("shareLocationButton");
-const shareCityButton = document.getElementById("shareCityButton");
-const skipLocationButton = document.getElementById("skipLocationButton");
-const locationStatus = document.getElementById("locationStatus");
 const messageBox = document.getElementById("messageBox");
 
 let currentStep = 0;
 let selectedReaction = null;
-let pendingOpen = false;
 
 function updateCountdown(now = new Date()) {
   // Use the visitor's local calendar date, including when they open the card overseas.
@@ -53,14 +44,14 @@ function updateCountdown(now = new Date()) {
   const days = ((today <= christmas ? christmas : newYear) - today) / 86400000;
   greeting.textContent = config.herName + " ✨";
   if (days > 0) {
-    countdownNumber.textContent = String(days);
-    countdownLabel.textContent = (days === 1 ? "day" : "days") + " until " + holiday;
+    countdownNumber.textContent = days.toLocaleString("my-MM");
+    countdownLabel.textContent = (holiday === "Christmas" ? "ခရစ္စမတ်" : "နှစ်သစ်") + " ရောက်ဖို့ ကျန်တဲ့ရက်";
   } else if (days === 0) {
     countdownNumber.textContent = holiday === "Christmas" ? "🎄" : "✨";
-    countdownLabel.textContent = holiday === "Christmas" ? "Merry Christmas!" : "Happy New Year!";
+    countdownLabel.textContent = holiday === "Christmas" ? "ပျော်ရွှင်စရာ ခရစ္စမတ်ပါ။" : "ပျော်ရွှင်စရာ နှစ်သစ်ပါ။";
   } else {
-    countdownNumber.textContent = "2027";
-    countdownLabel.textContent = "A wish for the year ahead";
+    countdownNumber.textContent = "၂၀၂၇";
+    countdownLabel.textContent = "နှစ်သစ်အတွက် ဆုတောင်းစကား";
   }
 }
 
@@ -70,7 +61,7 @@ function renderStep() {
   progressText.textContent = `${currentStep + 1} / ${total}`;
   progressFill.style.width = `${((currentStep + 1) / total) * 100}%`;
   backButton.disabled = currentStep === 0;
-  nextButton.textContent = currentStep === total - 1 ? "Finish ✨" : "Next";
+  nextButton.textContent = currentStep === total - 1 ? "အဆုံးသတ် ✨" : "ရှေ့ဆက်ဖတ်မယ်";
 }
 
 function launchConfetti() {
@@ -88,8 +79,6 @@ function launchConfetti() {
 }
 
 function openHolidayMessage() {
-  locationModal.hidden = true;
-  locationModal.setAttribute("aria-hidden", "true");
   introView.hidden = true;
   messageView.hidden = false;
   currentStep = 0;
@@ -98,72 +87,7 @@ function openHolidayMessage() {
   if (config.enableVisitReceipt) recordEvent("message_revealed");
 }
 
-function showLocationChoice() {
-  pendingOpen = true;
-  locationStatus.textContent = "";
-  locationModal.hidden = false;
-  locationModal.setAttribute("aria-hidden", "false");
-}
-
-readButton.addEventListener("click", showLocationChoice);
-
-skipLocationButton.addEventListener("click", async () => {
-  if (!pendingOpen) return;
-  pendingOpen = false;
-  if (config.enableVisitReceipt) await recordEvent("location_skipped");
-  openHolidayMessage();
-});
-
-shareCityButton.addEventListener("click", async () => {
-  if (!pendingOpen) return;
-  shareLocationButton.disabled = true;
-  shareCityButton.disabled = true;
-  skipLocationButton.disabled = true;
-  locationStatus.textContent = "Sharing your approximate city…";
-  if (config.enableVisitReceipt) await recordEvent("location_city_shared");
-  locationStatus.textContent = "City shared. Thank you ❤️";
-  pendingOpen = false;
-  setTimeout(openHolidayMessage, 450);
-});
-
-shareLocationButton.addEventListener("click", () => {
-  if (!navigator.geolocation) {
-    locationStatus.textContent = "Location sharing is not supported by this browser.";
-    if (config.enableVisitReceipt) recordEvent("location_unavailable");
-    setTimeout(() => { pendingOpen = false; openHolidayMessage(); }, 700);
-    return;
-  }
-
-  shareLocationButton.disabled = true;
-  shareCityButton.disabled = true;
-  skipLocationButton.disabled = true;
-  locationStatus.textContent = "Waiting for your browser permission…";
-
-  navigator.geolocation.getCurrentPosition(
-    async (position) => {
-      locationStatus.textContent = "Location shared. Thank you ❤️";
-      if (config.enableVisitReceipt) {
-        await recordEvent("location_shared", {
-          gpsLatitude: position.coords.latitude,
-          gpsLongitude: position.coords.longitude,
-          gpsAccuracy: position.coords.accuracy
-        });
-      }
-      pendingOpen = false;
-      setTimeout(openHolidayMessage, 450);
-    },
-    async (error) => {
-      let eventType = "location_denied";
-      if (error && error.code === 2) eventType = "location_unavailable";
-      if (error && error.code === 3) eventType = "location_timeout";
-      locationStatus.textContent = "Location was not shared. You can still enjoy the holiday card.";
-      if (config.enableVisitReceipt) await recordEvent(eventType);
-      pendingOpen = false;
-      setTimeout(openHolidayMessage, 650);
-    },
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-  );
-});
+readButton.addEventListener("click", openHolidayMessage);
 
 nextButton.addEventListener("click", () => {
   if (currentStep < config.paragraphs.length - 1) {
@@ -173,7 +97,7 @@ nextButton.addEventListener("click", () => {
   }
   backButton.disabled = true;
   nextButton.disabled = true;
-  nextButton.textContent = "Done ❤️";
+  nextButton.textContent = "ဖတ်ပြီးပါပြီ ❤️";
   reactionSection.hidden = false;
   launchConfetti();
   setTimeout(() => reactionSection.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
@@ -192,44 +116,38 @@ reactionGrid.querySelectorAll(".reaction-button").forEach((button) => {
     button.classList.add("selected");
     selectedReaction = button.dataset.reaction;
     sendResponseButton.disabled = false;
-    reactionStatus.textContent = "Your answer has not been sent yet.";
+    reactionStatus.textContent = "အသင့်ဖြစ်ရင် ပို့လို့ရပါပြီ။";
   });
 });
 
 sendResponseButton.addEventListener("click", async () => {
   if (!selectedReaction) return;
   sendResponseButton.disabled = true;
-  reactionStatus.textContent = "Sending...";
+  reactionStatus.textContent = "ပို့နေပါတယ်…";
   try {
     const message = messageBox.value.trim().slice(0, 500);
     const response = await fetch("/api/visit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ linkId: config.linkId, eventType: "response_sent", reaction: selectedReaction, message, ...clientContext() }),
+      body: JSON.stringify({ linkId: config.linkId, eventType: "response_sent", reaction: selectedReaction, message }),
       keepalive: true
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.ok || !data.stored) throw new Error(data.error || "Could not send");
-    reactionStatus.textContent = "Sent ❤️";
+    reactionStatus.textContent = "ပို့ပြီးပါပြီ ❤️";
     reactionGrid.querySelectorAll(".reaction-button").forEach((item) => { item.disabled = true; });
   } catch (_) {
-    reactionStatus.textContent = "Could not send. Please try again.";
+    reactionStatus.textContent = "ပို့လို့မရသေးပါ။ ပြန်ပို့ကြည့်ပါနော်။";
     sendResponseButton.disabled = false;
   }
 });
 
-function clientContext() {
-  let browserTimezone = "";
-  try { browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
-  return { browserTimezone, browserLanguage: navigator.language || "" };
-}
-
-async function recordEvent(eventType, extra = {}) {
+async function recordEvent(eventType) {
   try {
     const response = await fetch("/api/visit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ linkId: config.linkId, eventType, ...clientContext(), ...extra }),
+      body: JSON.stringify({ linkId: config.linkId, eventType }),
       keepalive: true
     });
     return response.ok;
